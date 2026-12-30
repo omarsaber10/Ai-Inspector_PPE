@@ -1,0 +1,15 @@
+# AI Safety Inspector - Python 3.10 / 3.11 / 3.12 (PyTorch has no wheels for 3.13+ yet)
+# Install:  pip install -r requirements.txt
+# CPU-only PyTorch build is searched in addition to PyPI (smaller download, works on every PC).
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch>=2.6                # 2.6+ needed for Ultralytics safe (weights_only) loading
+torchvision>=0.21             
+ultralytics>=8.4,<8.5      # YOLO11 + ByteTrack (8.4 keeps track IDs per tracker)
+streamlit>=1.68,<2        # UI (width="stretch", st.fragment, lazy download_button)
+streamlit-webrtc>=0.60    # live webcam inside Streamlit
+av>=11.0                  # video frames for WebRTC
+opencv-python>=4.8,<5     # drawing and video I/O
+numpy>=1.24
+lapx>=0.5.5               # tracker dependency
+imageio-ffmpeg>=0.5       # bundled ffmpeg: single-pass browser-playable H.264 output
